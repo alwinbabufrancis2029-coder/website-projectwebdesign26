@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ÉLYSÉE — 5★ Fine Dining</title>
+
+<!-- ===================== CSS START ===================== -->
+<style>
+  body {
+    margin: 0;
+    font-family: "Georgia", serif;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    color: #f5f5f5;
+  }
+
+  /* Top bar */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,215,0,0.3);
+    text-align: center;
+    padding: 18px;
+  }
+
+  header h1 {
+    margin: 0;
+    color: gold;
+    letter-spacing: 4px;
+    font-size: 2.2rem;
+  }
+
+  nav {
+    margin-top: 10px;
+  }
+
+  nav button {
+    background: transparent;
+    border: 1px solid gold;
+    color: gold;
+    padding: 10px 14px;
+    margin: 5px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  nav button:hover {
+    background: gold;
+    color: black;
+    transform: translateY(-2px);
+  }
+
+  /* Page system */
+  .page {
+    display: none;
+    padding: 30px;
+    animation: fade 0.5s ease;
+  }
+
+  .active {
+    display: block;
+  }
+
+  @keyframes fade {
+    from {opacity:0; transform: translateY(10px);}
+    to {opacity:1; transform: translateY(0);}
+  }
+
+  /* HERO */
+  .hero {
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: url('https://images.unsplash.com/photo-1555992336-03a23c1b3c9c') center/cover;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h2 {
+    font-size: 3rem;
+    color: gold;
+    margin: 0;
+  }
+
+  .hero p {
+    color: #ddd;
+  }
+
+  /* CARDS */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: linear-gradient(145deg, #141414, #0c0c0c);
+    border: 1px solid rgba(255,215,0,0.2);
+    padding: 20px;
+    border-radius: 16px;
+    transition: 0.3s;
+    cursor: pointer;
+    box-shadow: 0 0 0 transparent;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(255,215,0,0.15);
+    border-color: gold;
+  }
+
+  .card h3 {
+    color: gold;
+  }
+
+  /* MENU DETAIL PAGE */
+  .back {
+    margin-bottom: 15px;
+    background: transparent;
+    border: 1px solid gold;
+    color: gold;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+
+  .back:hover {
+    background: gold;
+    color: black;
+  }
+
+  /* FORM */
+  input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid gold;
+    background: #111;
+    color: white;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 12px;
+    background: gold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .btn:hover {
+    background: #ffd700;
+  }
+
+  /* booking items */
+  .booking {
+    padding: 10px;
+    border: 1px solid #333;
+    margin: 10px 0;
+    border-radius: 10px;
+  }
+</style>
+<!-- ===================== CSS END ===================== -->
+</head>
+
+<body>
+
+<header>
+  <h1>ÉLYSÉE</h1>
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('menu')">Menu</button>
+    <button onclick="showPage('reserve')">Reserve</button>
+    <button onclick="showPage('admin')">Admin</button>
+  </nav>
+</header>
+
+<!-- ================= HOME ================= -->
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <h2>Where Luxury Meets Taste</h2>
+      <p>5-Star Global Dining Experience</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENU (CUISINES) ================= -->
+<section id="menu" class="page">
+  <h2 style="color:gold;">Choose a Cuisine</h2>
+
+  <div class="grid">
+
+    <div class="card" onclick="openCuisine('indian')">
+      <h3>Indian Royal</h3>
+      <p>Spices • Heritage • Rich flavors</p>
+    </div>
+
+    <div class="card" onclick="openCuisine('italian')">
+      <h3>Italian Elegance</h3>
+      <p>Pasta • Wine • Classics</p>
+    </div>
+
+    <div class="card" onclick="openCuisine('asian')">
+      <h3>Asian Fusion</h3>
+      <p>Sushi • Ramen • Dim Sum</p>
+    </div>
+
+    <div class="card" onclick="openCuisine('continental')">
+      <h3>Continental Luxe</h3>
+      <p>Steaks • Gourmet • Fine dining</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= CUISINE DETAILS PAGE ================= -->
+<section id="cuisinePage" class="page">
+  <button class="back" onclick="showPage('menu')">← Back to Cuisines</button>
+  <h2 id="cuisineTitle" style="color:gold;"></h2>
+  <div class="grid" id="dishList"></div>
+</section>
+
+<!-- ================= RESERVATION ================= -->
+<section id="reserve" class="page">
+  <h2 style="color:gold;">Reserve a Table</h2>
+
+  <div class="card">
+    <form onsubmit="book(event)">
+
+      <input id="name" placeholder="Name" required />
+      <input id="phone" placeholder="Phone" required />
+      <input type="date" id="date" required />
+      <input type="time" id="time" required />
+
+      <select id="table">
+        <option value="">Select Table Type</option>
+        <option>Window View</option>
+        <option>Rooftop Luxury</option>
+        <option>Garden Seating</option>
+        <option>Private VIP</option>
+      </select>
+
+      <select id="guests">
+        <option value="">Guests</option>
+        <option>1</option><option>2</option>
+        <option>3</option><option>4</option>
+        <option>5+</option>
+      </select>
+
+      <button class="btn">Confirm Booking</button>
+    </form>
+
+    <p id="msg" style="color:lightgreen;"></p>
+  </div>
+</section>
+
+<!-- ================= ADMIN ================= -->
+<section id="admin" class="page">
+  <h2 style="color:gold;">Admin Panel</h2>
+  <div id="bookings"></div>
+</section>
+
+<script>
+/* ================= PAGE NAVIGATION ================= */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  if(id === 'admin') loadBookings();
+}
+
+/* ================= CUISINES DATA ================= */
+const cuisines = {
+  indian: {
+    title: "Indian Royal Cuisine",
+    dishes: ["Butter Chicken", "Hyderabadi Biryani", "Paneer Tikka", "Dal Makhani", "Tandoori Lobster"]
+  },
+  italian: {
+    title: "Italian Elegance",
+    dishes: ["Truffle Pasta", "Margherita Pizza", "Risotto", "Lasagna", "Tiramisu"]
+  },
+  asian: {
+    title: "Asian Fusion",
+    dishes: ["Sushi Platter", "Ramen Bowl", "Dim Sum Basket", "Teriyaki Chicken", "Miso Soup"]
+  },
+  continental: {
+    title: "Continental Luxe",
+    dishes: ["Grilled Steak", "Salmon Fillet", "Cream Soup", "Caesar Salad", "Lamb Chops"]
+  }
+};
+
+/* ================= OPEN CUISINE PAGE ================= */
+function openCuisine(type){
+  showPage('cuisinePage');
+
+  document.getElementById('cuisineTitle').innerText = cuisines[type].title;
+
+  let container = document.getElementById('dishList');
+  container.innerHTML = "";
+
+  cuisines[type].dishes.forEach(d=>{
+    let div = document.createElement('div');
+    div.className = "card";
+    div.innerHTML = `<h3>${d}</h3><p>Chef’s special preparation</p>`;
+    container.appendChild(div);
+  });
+}
+
+/* ================= BOOKINGS ================= */
+function book(e){
+  e.preventDefault();
+
+  let booking = {
+    name: name.value,
+    phone: phone.value,
+    date: date.value,
+    time: time.value,
+    table: table.value,
+    guests: guests.value
+  };
+
+  let data = JSON.parse(localStorage.getItem("bookings")) || [];
+  data.push(booking);
+  localStorage.setItem("bookings", JSON.stringify(data));
+
+  msg.innerText = "Booking confirmed ✨";
+
+  e.target.reset();
+}
+
+/* ================= ADMIN LOAD ================= */
+function loadBookings(){
+  let box = document.getElementById("bookings");
+  let data = JSON.parse(localStorage.getItem("bookings")) || [];
+
+  box.innerHTML = "";
+
+  data.forEach((b,i)=>{
+    let div = document.createElement("div");
+    div.className = "booking";
+
+    div.innerHTML = `
+      <b>${b.name}</b><br>
+      ${b.date} ${b.time}<br>
+      Table: ${b.table}<br>
+      Guests: ${b.guests}
+      <button onclick="del(${i})">Delete</button>
+    `;
+
+    box.appendChild(div);
+  });
+}
+
+function del(i){
+  let data = JSON.parse(localStorage.getItem("bookings")) || [];
+  data.splice(i,1);
+  localStorage.setItem("bookings", JSON.stringify(data));
+  loadBookings();
+}
+</script>
+
+</body>
+</html>
